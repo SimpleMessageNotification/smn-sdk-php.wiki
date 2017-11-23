@@ -39,7 +39,8 @@
        use SMN\Request;
 
        // 以用户名、密码、DomainName、访问的区域实例化 云租户对象
-       $account = new CloudAccount('******','******','******','cn-north-1');
+       //userName:'useX',password:'abc123',domainName:'useX',regionId:'cn-south-1'
+       $account = new CloudAccount('useX','abc123','useX','cn-north-1');
        //用创建好的云租户对象 实例化发送短信的 请求体对象
        $smsRequest = new Request\SmsPublishRequest($account);
 
