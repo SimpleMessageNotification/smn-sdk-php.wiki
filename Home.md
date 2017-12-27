@@ -34,30 +34,23 @@
        require_once(__DIR__ . '/../smn-sdk-php/Bootstrap.php');
 
        //导入SMN的命名空间
-       use SMN\Auth\CloudAccount as CloudAccount;
-       use SMN\Core\RestClient as RestClient;
-       use SMN\Request;
+       use SMN\Client\DefaultSmnClient as DefaultSmnClient;
 
-       // 以用户名、密码、DomainName、访问的区域实例化 云租户对象
-       //userName:'useX',password:'abc123',domainName:'useX',regionId:'cn-south-1'
-       $account = new CloudAccount('useX','abc123','useX','cn-north-1');
-       //用创建好的云租户对象 实例化发送短信的 请求体对象
-       $smsRequest = new Request\SmsPublishRequest($account);
+       // 以用户名、密码、DomainName、访问的区域实例化client
+      $client = new DefaultSmnClient(
+                        'YourAccountUserName',
+                        'YourAccountDomainName',
+                        'YourAccountPassword',
+                        'YourRegionName');
 
-       // 设置手机号码 号码格式 (+)(国家码)(手机号码)
-       $smsRequest->setEndpoint("+86153******50");
-       // 设置短信内容
-       $smsRequest->setMessage("测试短信验证码12345");
-       // 设置短信签名
-       $smsRequest->setSignId("6be340e91e5241e4b5d85837e6708310");
-       // 构造要发送的请求对象
-       $request = $smsRequest->buildRequest();
-       // 发送短信，可以通过以下方式 设置代理
-       //RestClient::setProxy_host("127.0.0.1");
-       //RestClient::setProxy_port(8080);
-
-       $response = RestClient::getResponse($request);
-       print_r($response);
+       //设置发送短信请求体对象
+       $smnRequest = new SMN\Request\Sms\SmsPublishRequest();
+       $smnRequest->setEndpoint('86136*****587')
+            ->setSignId('6be340e91e5241e4b5d85837e6709104')
+            ->setMessage('您的验证码是:12346，请查收');
+       $response = $client->sendRequest($smnRequest);
+       print_r($response->isSuccess());
+       print_r($response->body);
 
 ```
 
